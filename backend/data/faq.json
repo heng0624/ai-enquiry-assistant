@@ -1,0 +1,26 @@
+
+{
+  "company": "TechSolutions",
+  "description": "A software development company providing digital solutions to businesses.",
+  "services": [
+    {
+      "name": "Website Development",
+      "description": "Custom responsive website development for businesses.",
+      "price": "Starting from RM1500"
+    },
+    {
+      "name": "Web Application Development",
+      "description": "Development of custom web applications and business systems.",
+      "price": "Starting from RM3000"
+    },
+    {
+      "name": "Website Maintenance",
+      "description": "Website updates, bug fixes, security updates and technical support.",
+      "price": "Starting from RM300 per month"
+    }
+  ],
+  "contact": {
+    "email": "hello@techsolutions.com",
+    "business_hours": "Monday to Friday, 9 AM to 6 PM"
+  }
+}
