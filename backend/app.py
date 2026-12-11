@@ -2,6 +2,7 @@ from flask import Flask, request, jsonify
 from flask_cors import CORS
 from ai_service import generate_ai_reply
 import traceback
+import os
 from database import (
     init_db,
     create_enquiry,
@@ -13,17 +14,25 @@ from database import (
 app = Flask(__name__)
 
 # Allow local Next.js frontend to communicate with Flask
+# Allow local frontend and deployed Vercel frontend
+allowed_origins = [
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+    "http://192.168.0.7:3000",
+    "http://192.168.0.194:3000",
+]
+
+# Add the deployed frontend URL from the environment variable
+frontend_url = os.environ.get("FRONTEND_URL")
+
+if frontend_url:
+    allowed_origins.append(frontend_url.rstrip("/"))
+
 CORS(
     app,
     resources={
         r"/api/*": {
-            "origins": [
-                "http://localhost:3000",
-                "http://127.0.0.1:3000",
-                "http://192.168.0.7:3000",
-                "http://192.168.0.194:3000",
-                
-            ]
+            "origins": allowed_origins
         }
     }
 )
