@@ -3,7 +3,13 @@ import sqlite3
 import os
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DB_PATH = os.path.join(BASE_DIR, "instance", "enquiries.db")
+
+# Local development uses instance/enquiries.db.
+# Render uses the persistent disk path from DATABASE_PATH.
+DB_PATH = os.environ.get(
+    "DATABASE_PATH",
+    os.path.join(BASE_DIR, "instance", "enquiries.db")
+)
 
 
 def get_connection():
@@ -31,7 +37,6 @@ def init_db():
         )
     """)
 
-    # Add subject column when upgrading an older database
     columns = [
         row["name"]
         for row in conn.execute(
