@@ -1,4 +1,3 @@
-
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 from ai_service import generate_ai_reply
@@ -23,6 +22,7 @@ CORS(
                 "http://127.0.0.1:3000",
                 "http://192.168.0.7:3000",
                 "http://192.168.0.194:3000",
+                
             ]
         }
     }
